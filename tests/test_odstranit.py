@@ -14,11 +14,8 @@ def test_odstranit_pozitivni(test_db):
 
     cursor = test_db.cursor()
 
-    cursor.execute(
-        "SELECT id FROM ukoly LIMIT 1"
-    )
-
-    id_ukolu = cursor.fetchone()[0]
+    cursor.execute("INSERT INTO ukoly (nazev, popis) VALUES (%s, %s)", ("Test", "Popis"))
+    id_ukolu = cursor.lastrowid
 
     assert odstranit_ukol(
         id_ukolu,

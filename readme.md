@@ -26,6 +26,8 @@ DB_PASSWORD=vas_heslo
 DB_NAME=task_manager
 TEST_DB_NAME=task_manager_test
 ```
+Soubor `.env` není součástí odevzdání.
+Použijte `.env.example` jako šablonu.
 
 ### Spuštění aplikace
 

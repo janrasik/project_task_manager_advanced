@@ -31,8 +31,21 @@ def hlavni_menu():
 
         if volba == "1":
 
-            nazev = input("Název úkolu: ")
-            popis = input("Popis úkolu: ")
+            while True:
+
+                nazev = input("Název úkolu: ").strip()
+
+                if not nazev:
+                     print("Název nesmí být prázdný.")
+                     continue
+
+                popis = input("Popis úkolu: ").strip()
+
+                if not popis:
+                    print("Popis nesmí být prázdný.")
+                    continue
+
+                break
 
             if pridat_ukol(
                 nazev,
@@ -51,17 +64,49 @@ def hlavni_menu():
                 print("Žádné úkoly.")
             else:
                 for ukol in ukoly:
-                    print(ukol)
+                    print(
+                        f"[{ukol['id']}] "
+                        f"{ukol['nazev']} - "
+                        f"{ukol['popis']} "
+                        f"({ukol['stav']})"
+                    )
 
         elif volba == "3":
 
             try:
+                ukoly = zobrazit_ukoly(os.getenv("DB_NAME"))
+
+                if not ukoly:
+                    print("Žádné úkoly.")
+                    continue
+
+                for ukol in ukoly:
+                    print(
+                        f"[{ukol['id']}] "
+                        f"{ukol['nazev']} - "
+                        f"{ukol['popis']} "
+                        f"({ukol['stav']})"
+            )
                 id_ukolu = int(input("Zadej ID úkolu: "))
             except ValueError:
                 print("ID musí být číslo.")
                 continue
 
-            novy_stav = input("Nový stav: ")
+            print("\nMožné stavy:")
+            print("1. Probíhá")
+            print("2. Hotovo")
+
+            volba_stavu = input("Vyber stav (1-2): ")
+
+            if volba_stavu == "1":
+                novy_stav = "Probíhá"
+
+            elif volba_stavu == "2":
+                novy_stav = "Hotovo"
+
+            else:       
+                print("Neplatná volba stavu.")
+                continue
 
             if aktualizovat_ukol(
                 id_ukolu,
@@ -75,6 +120,19 @@ def hlavni_menu():
         elif volba == "4":
 
             try:
+                ukoly = zobrazit_ukoly(os.getenv("DB_NAME"))
+
+                if not ukoly:
+                    print("Žádné úkoly.")
+                    continue
+
+                for ukol in ukoly:
+                    print(
+                        f"[{ukol['id']}] "
+                        f"{ukol['nazev']} - "
+                        f"{ukol['popis']} "
+                        f"({ukol['stav']})"
+                    )
                 id_ukolu = int(input("Zadej ID úkolu: "))
             except ValueError:
                 print("ID musí být číslo.")

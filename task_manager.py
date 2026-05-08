@@ -108,6 +108,7 @@ def zobrazit_ukoly(database):
 
     ukoly = cursor.fetchall()
 
+    cursor.close()
     conn.close()
 
     return ukoly
